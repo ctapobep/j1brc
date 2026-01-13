@@ -44,12 +44,9 @@ class LineCounter {
             if (array[i+3] == '\n')
                 newLines++;
         }
-        if(++i < limit && array[i] == '\n')
-            newLines++;
-        if(++i < limit && array[i] == '\n')
-            newLines++;
-        if(++i < limit && array[i] == '\n')
-            newLines++;
+        for(; i < limit; i++)
+            if(array[i] == '\n')
+                newLines++;
         return newLines;
     }
 }
