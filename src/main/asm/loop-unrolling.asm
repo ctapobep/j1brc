@@ -1,18 +1,21 @@
 .global _main
 .data
-    line: .asciz "Hello\n world\n"
+    line: .asciz "Hello world\n"
     ; Declare a variable located right after the "line", so its address will be immediately after the "line".
     ; This way we'll iterate over characters stored at the addresses between "line" and "lineEnd"
     lineEnd:
 .text
 
 _main:
+    mov w0, 0 ; int newLines = 0
+;    mov x1, 1
+;    lsl x1, x1, 30
+;start_measure:
     adrp x2, line@page
         add x2, x2, line@pageoff
     adrp x14, lineEnd@page
         add x14, x14, lineEnd@pageoff
     sub x13, x14, 3 ; lineEndPremature
-    mov w0, 0 ; int newLines = 0
     main__loop:
         cmp x2, x13 ; curr > lineEndPremature?
             b.gt main__loopout
@@ -64,5 +67,7 @@ _main:
                 b.ne main__return
                 add x0, x0, 1
     main__return:
+;        subs x1, x1, 1
+;        b.ne start_measure
         mov w16, 1
         svc 0

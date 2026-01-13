@@ -9,6 +9,9 @@ _main:
     add x2, x2, line@pageoff
 
     mov w0, 0 ; long x0 = 0 ; int w0 = 0
+;    mov x1, 1
+;        lsl x1, x1, 30
+;start_measure:
     mov x15, 0
 main__loop:
     cmp x15, 13
@@ -22,5 +25,7 @@ main__skipincrement:
     add x15, x15, 1
     b main__loop
 main__loopout:
+;    subs x1, x1, 1
+;    b.ne start_measure
     mov w16, 1
     svc 0
