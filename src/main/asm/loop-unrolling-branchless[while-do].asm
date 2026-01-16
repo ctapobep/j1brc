@@ -28,7 +28,10 @@ _main:
     sub lineEndPremature, lineEnd, 3
     repeatLoop: ; repeating many times for benchmarking purposes
         mov currPos, lineStart
+
         main_loop:
+            cmp currPos, lineEndPremature
+                b.hs main_loop_unrollLeftovers
             ldrb symbol0, [currPos]
             ldrb symbol1, [currPos, 1]
             ldrb symbol2, [currPos, 2]
@@ -41,10 +44,10 @@ _main:
                 cinc newLines, newLines, eq
             cmp symbol3, '\n'
                 cinc newLines, newLines, eq
-            ; if(++curPos < lineEndPremature) continue
+
             add currPos, currPos, 4
-            cmp currPos, lineEndPremature
-                b.lo main_loop
+            b main_loop
+
         main_loop_unrollLeftovers:
             ; finish checking the last 3 elements:
             cmp currPos, lineEnd
