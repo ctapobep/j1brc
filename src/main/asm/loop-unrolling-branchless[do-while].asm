@@ -1,10 +1,12 @@
 .global _main
 .data
-    line: .asciz "H\nel\n\n\n\nWorld"
-    ; Declare a variable located right after the "line", so its address will be immediately after the "line".
-    ; This way we'll iterate over characters stored at the addresses between "line" and "lineEnd"
+    ; 13 symbols:
+;    line: .asciz "H\nel\n\n\n\nWorld"
+    ; 832 symbols:
+    ;line: .asciz "H\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorld"
+    ; 1664 symbols:
+    line: .asciz "H\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorldH\nel\n\n\n\nWorld"
     lineEndVar:
-    .equ lineLen, lineEndVar - line
     msg: .asciz "Number of newlines: %lu\n"
 .text
 
@@ -19,7 +21,8 @@ _main:
     currPos          .req x15
     lineEnd          .req x16
     lineEndPremature .req x17
-    mov repeatIdx, 1 << 30
+    mov repeatIdx, 1
+        lsl repeatIdx, repeatIdx, 22
 
     mov newLines, 0
     adrp lineStart, line@page
