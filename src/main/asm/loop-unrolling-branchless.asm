@@ -1,63 +1,79 @@
 .global _main
 .data
-    line: .asciz "Hello world\n"
+    line: .asciz "H\nel\n\n\n\nWorld"
     ; Declare a variable located right after the "line", so its address will be immediately after the "line".
     ; This way we'll iterate over characters stored at the addresses between "line" and "lineEnd"
-    lineEnd:
+    lineEndVar:
+    .equ lineLen, lineEndVar - line
+    msg: .asciz "Number of newlines: %lu\n"
 .text
 
 _main:
-    mov w0, 0 ; int newLines = 0
-    mov x1, 1
-    lsl x1, x1, 30
-    start_measure:
-    adrp x2, line@page
-        add x2, x2, line@pageoff
-    adrp x14, lineEnd@page
-        add x14, x14, lineEnd@pageoff
-    sub x13, x14, 3 ; lineEndPremature
-    main__loop:
-        cmp x2, x13 ; curr > lineEndPremature?
-            b.gt main__loopout
-        ldrb w3, [x2]
-        ldrb w4, [x2, 1]
-        ldrb w5, [x2, 2]
-        ldrb w6, [x2, 3]
-        cmp w3, '\n' ; 0xA
-            cinc x0, x0, eq
-        cmp w4, '\n' ; 0xA
-            cinc x0, x0, eq
-        cmp w5, '\n' ; 0xA
-            cinc x0, x0, eq
-        cmp w6, '\n' ; 0xA
-            cinc x0, x0, eq
-        main__increment_i:
-            add x2, x2, 4
-            b main__loop
-    main__loopout:
-        ; finish checking the last 3 elements:
-        cmp x2, x14
-            b.hs main__return
-            ldrb w3, [x2], 1
-            add x2, x2, 1
-            cmp x3, '\n'
-                cinc x0, x0, eq
-    main__unrolled_skipincrement0:
-        cmp x2, x14
-            b.hs main__return
-            ldrb w3, [x2], 1
-            add x2, x2, 1
-            cmp x3, '\n'
-                cinc x0, x0, eq
-    main__unrolled_skipincrement1:
-        cmp x2, x14
-            b.hs main__return
-            ldrb w3, [x2], 1
-            add x2, x2, 1
-            cmp x3, '\n'
-                cinc x0, x0, eq
+    newLines         .req x0
+    repeatIdx        .req x1
+    symbol0          .req w3
+    symbol1          .req w4
+    symbol2          .req w5
+    symbol3          .req w6
+    lineStart        .req x14
+    currPos          .req x15
+    lineEnd          .req x16
+    lineEndPremature .req x17
+    mov newLines, 0
+    mov repeatIdx, 1 << 30
+    adrp lineStart, line@page
+        add lineStart, lineStart, line@pageoff
+    adrp lineEnd, lineEndVar@page
+        add lineEnd, lineEnd, lineEndVar@pageoff
+    sub lineEndPremature, lineEnd, 3
+    repeatLoop: ; repeating many times for benchmarking purposes
+        mov currPos, lineStart
+        main_loop:
+            ldrb symbol0, [currPos]
+            ldrb symbol1, [currPos, 1]
+            ldrb symbol2, [currPos, 2]
+            ldrb symbol3, [currPos, 3]
+            cmp symbol0, '\n'
+                cinc newLines, newLines, eq
+            cmp symbol1, '\n'
+                cinc newLines, newLines, eq
+            cmp symbol2, '\n'
+                cinc newLines, newLines, eq
+            cmp symbol3, '\n'
+                cinc newLines, newLines, eq
+            ; if(++curPos < lineEndPremature) continue
+            add currPos, currPos, 4
+            cmp currPos, lineEndPremature
+                b.lo main_loop
+        main_loop_unrollLeftovers:
+            ; finish checking the last 3 elements:
+            cmp currPos, lineEnd
+                b.hs main_loop_out ; skip if no leftovers left
+                ldrb symbol0, [currPos], 1
+                add currPos, currPos, 1
+                cmp symbol0, '\n'
+                    cinc newLines, newLines, eq
+            cmp currPos, lineEnd
+                b.hs main_loop_out ; skip if no leftovers left
+                ldrb symbol1, [currPos], 1
+                add currPos, currPos, 1
+                cmp symbol1, '\n'
+                    cinc newLines, newLines, eq
+            cmp currPos, lineEnd
+                b.hs main_loop_out ; skip if no leftovers left
+                ldrb symbol2, [currPos], 1
+                add currPos, currPos, 1
+                cmp symbol2, '\n'
+                    cinc newLines, newLines, eq
+    main_loop_out:
+        subs repeatIdx, repeatIdx, 1
+            b.ne repeatLoop
     main__return:
-        subs x1, x1, 1
-        b.ne start_measure
+        ; printf(newLines)
+        str x0, [sp, -16]!
+            adrp x0, msg@page
+            add x0, x0, msg@pageoff
+            bl _printf
+            ldr x1, [sp], 16
         mov w16, 1
         svc 0
