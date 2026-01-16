@@ -33,7 +33,7 @@ _main:
 
     repeatLoop: ; repeating many times for benchmarking purposes
         mov currPos, lineStart
-        main_loop: ; we don't expect string length < 7, otherwise we'd overrun the string
+        main_loop: ; we don't expect string length < 4, otherwise we'd overrun the string
             ldrb symbol0, [currPos]
             ldrb symbol1, [currPos, 1]
             ldrb symbol2, [currPos, 2]
