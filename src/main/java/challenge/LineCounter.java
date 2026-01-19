@@ -44,6 +44,7 @@ class LineCounter {
             if (array[i+3] == '\n')
                 newLines++;
         }
+        // unrolling leftovers
         for(; i < limit; i++)
             if(array[i] == '\n')
                 newLines++;

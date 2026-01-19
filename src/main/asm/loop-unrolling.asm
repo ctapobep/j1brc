@@ -18,7 +18,7 @@ _main:
     sub x13, x14, 3 ; lineEndPremature
     main__loop:
         cmp x2, x13 ; curr > lineEndPremature?
-            b.gt main__loopout
+            b.hs main__loopout
         ldrb w3, [x2]
         ldrb w4, [x2, 1]
         ldrb w5, [x2, 2]
